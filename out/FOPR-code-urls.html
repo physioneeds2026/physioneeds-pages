@@ -1085,9 +1085,10 @@
   </div>
 
 </div>
-<script>
-(function () {
-  'use strict';
+<script>(function () { 'use strict';
+function pnxStart() {
+var _r=document.getElementById('pnx'); if(!_r||_r.getAttribute('data-pnx-init'))return; _r.setAttribute('data-pnx-init','1');
+
 
   /* ================= SETTINGS — change numbers and links here only ================= */
   var CONFIG = {
@@ -1701,6 +1702,12 @@
 
   setPlan('emi', true);
   onScroll();
-})();
 
-</script>
+}
+var pnxTries=0;
+(function pnxBoot(){
+  if(document.getElementById('pnx')){pnxStart();return;}
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',pnxBoot);return;}
+  if(++pnxTries<60)setTimeout(pnxBoot,250);
+})();
+})();</script>
